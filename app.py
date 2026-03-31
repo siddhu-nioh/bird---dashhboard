@@ -39,7 +39,7 @@ df = load_data()
 df["Initial_Three_Min_Cnt"] = (
     df["Initial_Three_Min_Cnt"]
     .astype(str)
-    .str.extract('(\d+)')[0]
+    .str.extract(r'(\d+)')[0]
 )
 
 df["Initial_Three_Min_Cnt"] = pd.to_numeric(
@@ -62,19 +62,31 @@ species = st.sidebar.multiselect(
     df["Common_Name"].unique()
 )
 
-year = st.sidebar.slider(
-    "Select Year Range",
-    int(df["Year"].min()),
-    int(df["Year"].max()),
-    (int(df["Year"].min()), int(df["Year"].max()))
-)
+year_min = int(df["Year"].min())
+year_max = int(df["Year"].max())
+if year_min == year_max:
+    year = (year_min, year_max)
+    st.sidebar.write(f"Year range fixed at {year_min}")
+else:
+    year = st.sidebar.slider(
+        "Select Year Range",
+        year_min,
+        year_max,
+        (year_min, year_max)
+    )
 
-temperature = st.sidebar.slider(
-    "Temperature Range",
-    int(df["Temperature"].min()),
-    int(df["Temperature"].max()),
-    (int(df["Temperature"].min()), int(df["Temperature"].max()))
-)
+temp_min = int(df["Temperature"].min())
+temp_max = int(df["Temperature"].max())
+if temp_min == temp_max:
+    temperature = (temp_min, temp_max)
+    st.sidebar.write(f"Temperature range fixed at {temp_min}")
+else:
+    temperature = st.sidebar.slider(
+        "Temperature Range",
+        temp_min,
+        temp_max,
+        (temp_min, temp_max)
+    )
 
 # --------------------------------------------
 # APPLY FILTERS
